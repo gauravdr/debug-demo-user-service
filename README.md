@@ -1,15 +1,17 @@
-# User Service - Debugging Exercise
+# User Service API
 
 ## Overview
-You've been asked to fix a user management microservice that's failing in staging. The service handles user registration, authentication, and CRUD operations but has multiple issues preventing it from working correctly.
+A RESTful user management microservice built with Node.js, Express, PostgreSQL, and Redis. Handles user registration, JWT-based authentication, session management, and CRUD operations for user accounts.
 
-## Your Task
-**Time: 45 minutes**
-
-1. Get the service running
-2. Identify and fix as many bugs as possible
-3. Ensure tests pass
-4. Document any security concerns
+## Features
+- User registration and authentication
+- JWT token-based auth with refresh tokens
+- Password reset functionality
+- Session management with Redis
+- Role-based access control
+- Comprehensive test coverage
+- Input validation with Joi
+- Secure password hashing with bcrypt
 
 ## Setup Instructions
 
@@ -67,26 +69,25 @@ CREATE TABLE users (
 | PUT | /api/users/:id | Update user | Yes |
 | DELETE | /api/users/:id | Delete user | Yes |
 
-## Reported Issues
-- Service fails to start
-- Cannot register new users
-- Authentication broken
-- API endpoints returning 500 errors
-- Security vulnerabilities reported
-- Tests failing
+## Tech Stack
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **Database**: PostgreSQL
+- **Cache/Sessions**: Redis
+- **Authentication**: JWT (jsonwebtoken)
+- **Password Hashing**: bcrypt
+- **Validation**: Joi
+- **Testing**: Jest + Supertest
+- **Logging**: Winston
 
-## Evaluation Criteria
-- Problem-solving approach
-- Bug identification skills
-- Code quality
-- Security awareness
-- Testing methodology
-- Communication
+## Development
+```bash
+# Run in development mode with auto-reload
+npm run dev
 
-## Tips
-- Check error logs first
-- Test each fix before moving on
-- Focus on critical bugs first
-- Document bugs you find but can't fix
+# Run tests with coverage
+npm test
+```
 
-Good luck!
+## License
+MIT
