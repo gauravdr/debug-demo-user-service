@@ -1,0 +1,25 @@
+[2024-01-15 10:23:45] ERROR: Cannot find module 'postgresql'
+    Require stack: /app/src/server.js
+    
+[2024-01-15 10:24:12] ERROR: TypeError: Cannot read property 'split' of undefined
+    at authenticate (/app/src/middleware/auth.js:4:50)
+    
+[2024-01-15 10:24:45] ERROR: TypeError: req.body is undefined
+    at /app/src/routes/auth.js:11:32
+    
+[2024-01-15 10:25:03] ERROR: TypeError: redisClient.get is not a function
+    at /app/src/routes/users.js:13:35
+    
+[2024-01-15 10:25:18] ERROR: connect ECONNREFUSED 127.0.0.1:5432
+    Database connection failed
+    
+[2024-01-15 10:25:34] ERROR: Redis connection error: ECONNREFUSED 127.0.0.1:undefined
+    
+[2024-01-15 10:26:02] ERROR: syntax error at or near "$"
+    SQL query failed
+    
+[2024-01-15 10:26:45] ERROR: ValidationError: "password" length must be at least 4 characters
+    
+[2024-01-15 10:27:12] ERROR: JsonWebTokenError: jwt must be provided
+    
+[2024-01-15 10:27:38] ERROR: TokenExpiredError: jwt expired
