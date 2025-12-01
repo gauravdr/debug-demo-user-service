@@ -9,7 +9,6 @@ const router = express.Router();
 // Get all users
 router.get('/', authenticate, async (req, res) => {
   try {
-    // BUG: Missing await on async operation
     const cached = redisClient.get('all_users');
     if (cached) {
       return res.json(JSON.parse(cached));
@@ -31,16 +30,14 @@ router.get('/', authenticate, async (req, res) => {
 router.get('/:id', authenticate, async (req, res) => {
   try {
     const { id } = req.params;
-    
-    // BUG: SQL injection vulnerability
+
     const query = `SELECT * FROM users WHERE id = ${id}`;
     const result = await pool.query(query);
     
     if (result.rows.length === 0) {
       return res.status(404).json({ error: 'User not found' });
     }
-    
-    // BUG: Returning password hash to client
+
     res.json(result.rows[0]);
   } catch (error) {
     logger.error('Error fetching user:', error);
@@ -63,16 +60,14 @@ router.post('/', async (req, res) => {
     if (existing.rows.length > 0) {
       return res.status(409).json({ error: 'User already exists' });
     }
-    
-    // BUG: Weak salt rounds
+
     const hashedPassword = await bcrypt.hash(password, 5);
     
     const result = await pool.query(
       'INSERT INTO users (email, password, name) VALUES ($1, $2, $3) RETURNING id, email, name',
       [email, hashedPassword, name]
     );
-    
-    // BUG: Missing await
+
     redisClient.del('all_users');
     
     res.status(201).json(result.rows[0]);
@@ -87,9 +82,7 @@ router.put('/:id', authenticate, async (req, res) => {
   try {
     const { id } = req.params;
     const { name, email } = req.body;
-    
-    // BUG: No authorization check - any user can update any user
-    
+
     const result = await pool.query(
       'UPDATE users SET name = $1, email = $2, updated_at = NOW() WHERE id = $3 RETURNING id, email, name',
       [name, email, id]
@@ -110,8 +103,7 @@ router.put('/:id', authenticate, async (req, res) => {
 router.delete('/:id', authenticate, async (req, res) => {
   try {
     const { id } = req.params;
-    
-    // BUG: Not checking if user exists
+
     await pool.query('DELETE FROM users WHERE id = $1', [id]);
     
     res.status(204).send();

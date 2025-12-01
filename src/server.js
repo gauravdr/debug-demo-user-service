@@ -1,5 +1,5 @@
 const express = require('express');
-const { Pool } = require('postgresql'); // BUG: Wrong package name
+const { Pool } = require('postgresql');
 const redis = require('redis');
 const winston = require('winston');
 const userRoutes = require('./routes/users');
@@ -7,7 +7,7 @@ const authRoutes = require('./routes/auth');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT; // BUG: No fallback if undefined
+const PORT = process.env.PORT;
 
 // Logger setup
 const logger = winston.createLogger({
@@ -35,10 +35,10 @@ const redisClient = redis.createClient({
   url: `redis://${process.env.REDIS_HOST}:${process.env.REDIS_PORT}`
 });
 
-redisClient.connect(); // BUG: Not handling errors or awaiting
+redisClient.connect();
 
 // Middleware
-// app.use(express.json()); // BUG: Body parser commented out
+// app.use(express.json());
 
 // Routes
 app.use('/api/users', userRoutes);

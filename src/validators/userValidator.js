@@ -1,6 +1,5 @@
 const Joi = require('joi');
 
-// BUG: Weak password requirements
 const userSchema = Joi.object({
   email: Joi.string().email().required(),
   password: Joi.string().min(4).required(),
@@ -8,7 +7,7 @@ const userSchema = Joi.object({
 });
 
 const updateUserSchema = Joi.object({
-  email: Joi.string(), // BUG: Missing .email() validation
+  email: Joi.string(),
   name: Joi.string().min(2).max(50)
 }).min(1);
 
@@ -20,7 +19,6 @@ const validateUserUpdate = (data) => {
   return updateUserSchema.validate(data);
 };
 
-// BUG: Wrong export name
 module.exports = {
   validateUser,
   validateUpdate: validateUserUpdate
