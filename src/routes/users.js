@@ -81,11 +81,11 @@ router.post('/', async (req, res) => {
 router.put('/:id', authenticate, async (req, res) => {
   try {
     const { id } = req.params;
-    const { name, email } = req.body;
+    const { name, email, role } = req.body;
 
     const result = await pool.query(
-      'UPDATE users SET name = $1, email = $2, updated_at = NOW() WHERE id = $3 RETURNING id, email, name',
-      [name, email, id]
+      'UPDATE users SET name = $1, email = $2, role = COALESCE($3, role), updated_at = NOW() WHERE id = $4 RETURNING id, email, name, role',
+      [name, email, role, id]
     );
     
     if (result.rows.length === 0) {
